@@ -1,4 +1,5 @@
-﻿fastapi
+﻿
+fastapi
 uvicorn[standard]
 sqlalchemy
 pydantic
@@ -8,7 +9,4 @@ groq
 pytest
 httpx
 python-multipart
-
-psycopg2-binary
-
-psycopg2-binary
+psycopg[binary]
