@@ -10,3 +10,5 @@ httpx
 python-multipart
 
 psycopg2-binary
+
+psycopg2-binary
