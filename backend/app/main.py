@@ -272,19 +272,26 @@ class VoiceInput(BaseModel):
 def health():
     try:
         with engine.connect() as conn:
-            conn.execute(text("SELECT 1"))
+            result = conn.execute(text("SELECT 1")).scalar()
 
         return {
             "status": "healthy",
             "database": "connected",
+            "query_result": result,
             "application": "HisaabBol API",
             "version": "1.0.1"
         }
 
-    except Exception:
+    except Exception as exc:
+        print(
+            f"DATABASE HEALTH CHECK FAILED: "
+            f"{type(exc).__name__}: {str(exc)[:500]}",
+            flush=True
+        )
+
         raise HTTPException(
             503,
-            "Database connection failed. Check backend/.env and Supabase."
+            "Database connection failed. Check Render logs."
         )
 
 
