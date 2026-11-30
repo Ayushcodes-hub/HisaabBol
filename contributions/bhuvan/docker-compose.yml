@@ -1,0 +1,22 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: hisaabbol-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hisaabbol_db
+      POSTGRES_USER: hisaabbol_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - hisaabbol_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hisaabbol_user -d hisaabbol_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  hisaabbol_postgres_data:

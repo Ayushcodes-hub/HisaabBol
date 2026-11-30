@@ -1,0 +1,34 @@
+
+from sqlalchemy import create_engine
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
+
+from .config import settings
+
+
+# Connect to PostgreSQL
+engine = create_engine(
+    settings.database_url,
+    pool_pre_ping=True,
+)
+
+
+# Database session factory
+SessionLocal = sessionmaker(
+    bind=engine,
+    autoflush=False,
+    autocommit=False,
+)
+
+
+# Base class for database models
+class Base(DeclarativeBase):
+    pass
+
+
+# Database session dependency for API endpoints
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
